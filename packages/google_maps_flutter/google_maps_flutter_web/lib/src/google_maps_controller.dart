@@ -272,6 +272,10 @@ class GoogleMapController {
               PointOfInterest(
                 position: gmLatLngToLatLng(event.latLng!),
                 placeId: placeId,
+                // The web Maps JS API's IconMouseEvent does not expose
+                // the POI name; mobile callers should not depend on web
+                // surfacing it.
+                name: '',
               ),
             ),
           );

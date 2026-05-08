@@ -682,6 +682,7 @@ void main() {
     const poi = PointOfInterest(
       position: LatLng(10.0, 10.0),
       placeId: 'test_id_123',
+      name: 'Test POI',
     );
 
     // Inject the event into the fake platform's stream.

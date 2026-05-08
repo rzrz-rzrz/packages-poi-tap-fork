@@ -2542,6 +2542,19 @@ public class Messages {
       this.placeId = setterArg;
     }
 
+    private @NonNull String name;
+
+    public @NonNull String getName() {
+      return name;
+    }
+
+    public void setName(@NonNull String setterArg) {
+      if (setterArg == null) {
+        throw new IllegalStateException("Nonnull field \"name\" is null.");
+      }
+      this.name = setterArg;
+    }
+
     /** Constructor is non-public to enforce null safety; use Builder. */
     PlatformPointOfInterest() {}
 
@@ -2554,12 +2567,12 @@ public class Messages {
         return false;
       }
       PlatformPointOfInterest that = (PlatformPointOfInterest) o;
-      return position.equals(that.position) && placeId.equals(that.placeId);
+      return position.equals(that.position) && placeId.equals(that.placeId) && name.equals(that.name);
     }
 
     @Override
     public int hashCode() {
-      return Objects.hash(position, placeId);
+      return Objects.hash(position, placeId, name);
     }
 
     public static final class Builder {
@@ -2580,19 +2593,29 @@ public class Messages {
         return this;
       }
 
+      private @Nullable String name;
+
+      @CanIgnoreReturnValue
+      public @NonNull Builder setName(@NonNull String setterArg) {
+        this.name = setterArg;
+        return this;
+      }
+
       public @NonNull PlatformPointOfInterest build() {
         PlatformPointOfInterest pigeonReturn = new PlatformPointOfInterest();
         pigeonReturn.setPosition(position);
         pigeonReturn.setPlaceId(placeId);
+        pigeonReturn.setName(name);
         return pigeonReturn;
       }
     }
 
     @NonNull
     ArrayList<Object> toList() {
-      ArrayList<Object> toListResult = new ArrayList<>(2);
+      ArrayList<Object> toListResult = new ArrayList<>(3);
       toListResult.add(position);
       toListResult.add(placeId);
+      toListResult.add(name);
       return toListResult;
     }
 
@@ -2602,6 +2625,8 @@ public class Messages {
       pigeonResult.setPosition((PlatformLatLng) position);
       Object placeId = pigeonVar_list.get(1);
       pigeonResult.setPlaceId((String) placeId);
+      Object name = pigeonVar_list.get(2);
+      pigeonResult.setName((String) name);
       return pigeonResult;
     }
   }

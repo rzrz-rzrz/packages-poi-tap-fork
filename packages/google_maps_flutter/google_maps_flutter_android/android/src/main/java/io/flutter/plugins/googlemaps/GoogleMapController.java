@@ -372,6 +372,10 @@ class GoogleMapController
         new Messages.PlatformPointOfInterest.Builder()
             .setPosition(Convert.latLngToPigeon(poi.latLng))
             .setPlaceId(poi.placeId)
+            // poi.name is non-null per the Google Maps Android SDK contract,
+            // but we defensively coerce nulls to empty strings to satisfy
+            // the pigeon non-null requirement.
+            .setName(poi.name != null ? poi.name : "")
             .build();
 
     flutterApi.onPoiTap(platformPoi, new NoOpVoidResult());

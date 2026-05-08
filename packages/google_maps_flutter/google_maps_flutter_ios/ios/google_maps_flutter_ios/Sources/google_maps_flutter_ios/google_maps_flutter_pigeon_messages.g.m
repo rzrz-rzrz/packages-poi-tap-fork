@@ -881,16 +881,20 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
 @end
 
 @implementation FGMPlatformPointOfInterest
-+ (instancetype)makeWithPosition:(FGMPlatformLatLng *)position placeId:(NSString *)placeId {
++ (instancetype)makeWithPosition:(FGMPlatformLatLng *)position
+                         placeId:(NSString *)placeId
+                            name:(NSString *)name {
   FGMPlatformPointOfInterest *pigeonResult = [[FGMPlatformPointOfInterest alloc] init];
   pigeonResult.position = position;
   pigeonResult.placeId = placeId;
+  pigeonResult.name = name;
   return pigeonResult;
 }
 + (FGMPlatformPointOfInterest *)fromList:(NSArray<id> *)list {
   FGMPlatformPointOfInterest *pigeonResult = [[FGMPlatformPointOfInterest alloc] init];
   pigeonResult.position = GetNullableObjectAtIndex(list, 0);
   pigeonResult.placeId = GetNullableObjectAtIndex(list, 1);
+  pigeonResult.name = GetNullableObjectAtIndex(list, 2);
   return pigeonResult;
 }
 + (nullable FGMPlatformPointOfInterest *)nullableFromList:(NSArray<id> *)list {
@@ -900,6 +904,7 @@ static id GetNullableObjectAtIndex(NSArray<id> *array, NSInteger key) {
   return @[
     self.position ?: [NSNull null],
     self.placeId ?: [NSNull null],
+    self.name ?: [NSNull null],
   ];
 }
 @end

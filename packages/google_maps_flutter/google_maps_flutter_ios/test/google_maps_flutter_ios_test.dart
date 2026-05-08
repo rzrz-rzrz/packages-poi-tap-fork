@@ -1364,7 +1364,11 @@ void main() {
 
     // Simulate a message from the native side via the Pigeon generated handler
     callbackHandler.onPoiTap(
-      PlatformPointOfInterest(position: fakePosition, placeId: fakePlaceId),
+      PlatformPointOfInterest(
+        position: fakePosition,
+        placeId: fakePlaceId,
+        name: 'Fake POI',
+      ),
     );
 
     // Verify the event in the stream

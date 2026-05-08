@@ -233,6 +233,9 @@ class MethodChannelGoogleMapsFlutter extends GoogleMapsFlutterPlatform {
             PointOfInterest(
               position: LatLng.fromJson(arguments['position'])!,
               placeId: arguments['placeId']! as String,
+              // 'name' was added later; tolerate older platform payloads
+              // that omit it by defaulting to an empty string.
+              name: (arguments['name'] as String?) ?? '',
             ),
           ),
         );

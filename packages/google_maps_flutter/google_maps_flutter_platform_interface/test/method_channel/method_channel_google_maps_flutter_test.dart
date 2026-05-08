@@ -151,6 +151,7 @@ void main() {
       final poiData = <String, Object>{
         'placeId': 'place123',
         'position': <double>[37.422, -122.084],
+        'name': 'Place 123',
       };
 
       await platform
@@ -166,6 +167,40 @@ void main() {
 
       expect(events.length, 1);
       expect(events[0].value.placeId, 'place123');
+      expect(events[0].value.name, 'Place 123');
+    });
+
+    test('onPoiTap tolerates payloads without a name field', () async {
+      // Older platform builds may omit the 'name' field. The event should
+      // still surface, with an empty-string name, instead of crashing.
+      final platform = MethodChannelGoogleMapsFlutter();
+      const mapId = 0;
+      platform.ensureChannelInitialized(mapId);
+
+      final events = <MapPoiTapEvent>[];
+      platform
+          .onPoiTap(mapId: mapId)
+          .listen((MapPoiTapEvent event) => events.add(event));
+
+      final poiData = <String, Object>{
+        'placeId': 'place456',
+        'position': <double>[37.422, -122.084],
+      };
+
+      await platform
+          .ensureChannelInitialized(mapId)
+          .binaryMessenger
+          .handlePlatformMessage(
+            'plugins.flutter.io/google_maps_0',
+            const StandardMethodCodec().encodeMethodCall(
+              MethodCall('map#onPoiTap', poiData),
+            ),
+            (ByteData? data) {},
+          );
+
+      expect(events.length, 1);
+      expect(events[0].value.placeId, 'place456');
+      expect(events[0].value.name, '');
     });
   });
 }

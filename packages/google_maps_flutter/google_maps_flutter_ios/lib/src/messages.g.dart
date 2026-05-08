@@ -958,14 +958,20 @@ class PlatformMarker {
 
 /// Pigeon equivalent of the Point of Interest class.
 class PlatformPointOfInterest {
-  PlatformPointOfInterest({required this.position, required this.placeId});
+  PlatformPointOfInterest({
+    required this.position,
+    required this.placeId,
+    required this.name,
+  });
 
   PlatformLatLng position;
 
   String placeId;
 
+  String name;
+
   List<Object?> _toList() {
-    return <Object?>[position, placeId];
+    return <Object?>[position, placeId, name];
   }
 
   Object encode() {
@@ -977,6 +983,7 @@ class PlatformPointOfInterest {
     return PlatformPointOfInterest(
       position: result[0]! as PlatformLatLng,
       placeId: result[1]! as String,
+      name: result[2]! as String,
     );
   }
 

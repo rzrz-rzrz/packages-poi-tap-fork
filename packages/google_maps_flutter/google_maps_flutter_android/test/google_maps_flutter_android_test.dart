@@ -1510,7 +1510,11 @@ void main() {
     final stream = StreamQueue<MapPoiTapEvent>(maps.onPoiTap(mapId: mapId));
 
     callbackHandler.onPoiTap(
-      PlatformPointOfInterest(position: fakePosition, placeId: fakePlaceId),
+      PlatformPointOfInterest(
+        position: fakePosition,
+        placeId: fakePlaceId,
+        name: 'Fake POI',
+      ),
     );
 
     final MapPoiTapEvent event = await stream.next;

@@ -566,7 +566,8 @@
                 location:(CLLocationCoordinate2D)location {
   FGMPlatformPointOfInterest *poi =
       [FGMPlatformPointOfInterest makeWithPosition:FGMGetPigeonLatLngForCoordinate(location)
-                                           placeId:placeID];
+                                           placeId:placeID
+                                              name:name ?: @""];
   [self.dartCallbackHandler didTapPointOfInterest:poi
                                        completion:^(FlutterError *_Nullable _){
                                        }];

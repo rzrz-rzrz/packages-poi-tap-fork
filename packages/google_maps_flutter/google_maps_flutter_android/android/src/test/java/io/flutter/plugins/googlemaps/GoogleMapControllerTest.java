@@ -335,6 +335,7 @@ public class GoogleMapControllerTest {
 
     Messages.PlatformPointOfInterest capturedPoi = poiCaptor.getValue();
     assertEquals("placeId", capturedPoi.getPlaceId());
+    assertEquals("name", capturedPoi.getName());
     assertEquals(1.0, capturedPoi.getPosition().getLatitude(), 1e-6);
     assertEquals(2.0, capturedPoi.getPosition().getLongitude(), 1e-6);
   }

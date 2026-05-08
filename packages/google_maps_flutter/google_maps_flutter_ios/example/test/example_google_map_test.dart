@@ -194,6 +194,7 @@ void main() {
     const poi = PointOfInterest(
       position: LatLng(10.0, 10.0),
       placeId: 'test_id_123',
+      name: 'Test POI',
     );
 
     platform.mapEventStreamController.add(MapPoiTapEvent(0, poi));

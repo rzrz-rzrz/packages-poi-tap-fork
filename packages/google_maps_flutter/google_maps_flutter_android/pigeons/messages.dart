@@ -237,10 +237,15 @@ class PlatformMarker {
 
 /// Pigeon equivalent of the Point of Interest class.
 class PlatformPointOfInterest {
-  PlatformPointOfInterest({required this.position, required this.placeId});
+  PlatformPointOfInterest({
+    required this.position,
+    required this.placeId,
+    required this.name,
+  });
 
   final PlatformLatLng position;
   final String placeId;
+  final String name;
 }
 
 /// Pigeon equivalent of the Polygon class.

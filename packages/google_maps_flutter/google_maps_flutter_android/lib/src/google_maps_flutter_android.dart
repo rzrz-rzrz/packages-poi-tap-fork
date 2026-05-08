@@ -1270,6 +1270,7 @@ class HostMapMessageHandler implements MapsCallbackApi {
         PointOfInterest(
           position: LatLng(poi.position.latitude, poi.position.longitude),
           placeId: poi.placeId,
+          name: poi.name,
         ),
       ),
     );
